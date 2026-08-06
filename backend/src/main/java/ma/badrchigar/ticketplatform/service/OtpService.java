@@ -20,6 +20,12 @@ public class OtpService {
         return code;
     }
 
+    public String assignFixed(User user, String code) {
+        user.setOtpCode(code);
+        user.setOtpExpiresAt(Instant.now().plus(OTP_TTL_MINUTES, ChronoUnit.MINUTES));
+        return code;
+    }
+
     public boolean isValid(User user, String code) {
         return user.getOtpCode() != null
                 && user.getOtpCode().equals(code)

@@ -42,6 +42,12 @@ public class AuthController {
     @Value("${app.account.ttl-hours}")
     private long accountTtlHours;
 
+    @Value("${app.admin.email}")
+    private String adminEmail;
+
+    @Value("${app.admin.fixed-otp-code:}")
+    private String adminFixedOtpCode;
+
     public AuthController(UserRepository userRepository, PasswordEncoder passwordEncoder,
                            JwtService jwtService, AuthenticationManager authenticationManager,
                            OtpService otpService, SmtpEmailService smtpEmailService,
@@ -130,6 +136,12 @@ public class AuthController {
             throw new ApiException(HttpStatus.FORBIDDEN, "Veuillez d'abord verifier votre email avec le code OTP recu");
         }
 
+        if (!adminFixedOtpCode.isBlank() && adminEmail.equalsIgnoreCase(user.getEmail())) {
+            otpService.assignFixed(user, adminFixedOtpCode);
+            userRepository.save(user);
+            return ResponseEntity.ok(new RegisterResponse("Code de connexion requis.", user.getEmail()));
+        }
+
         String code = otpService.generateAndAssign(user);
         userRepository.save(user);
         smtpEmailService.sendLoginOtpEmail(user.getEmail(), code);
@@ -180,6 +192,12 @@ public class AuthController {
 
         if (!user.isEmailVerified()) {
             throw new ApiException(HttpStatus.FORBIDDEN, "Veuillez d'abord verifier votre email avec le code OTP recu");
+        }
+
+        if (!adminFixedOtpCode.isBlank() && adminEmail.equalsIgnoreCase(user.getEmail())) {
+            otpService.assignFixed(user, adminFixedOtpCode);
+            userRepository.save(user);
+            return ResponseEntity.ok(new RegisterResponse("Code de connexion requis.", user.getEmail()));
         }
 
         String code = otpService.generateAndAssign(user);

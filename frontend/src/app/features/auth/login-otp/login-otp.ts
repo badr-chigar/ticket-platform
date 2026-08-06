@@ -36,7 +36,7 @@ export class LoginOtp {
   email = this.route.snapshot.queryParamMap.get('email') ?? '';
 
   form = this.fb.group({
-    code: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(6)]],
+    code: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(12)]],
   });
 
   submit(): void {
