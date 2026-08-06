@@ -1,2 +1,4 @@
-export const API_BASE_URL = 'http://localhost:8080/api';
-export const WS_URL = 'http://localhost:8080/ws';
+import { environment } from '../../environments/environment';
+
+export const API_BASE_URL = environment.apiBaseUrl;
+export const WS_URL = environment.wsUrl;
