@@ -1,0 +1,155 @@
+<div class="groups-layout">
+  <aside class="sidebar">
+    <h3>Mes groupes</h3>
+
+    @if (loadingGroups()) {
+      <div class="loading"><mat-spinner diameter="28"></mat-spinner></div>
+    } @else if (groups().length === 0) {
+      <p class="empty">Aucun groupe pour l'instant.</p>
+    } @else {
+      <mat-nav-list>
+        @for (g of groups(); track g.id) {
+          <a mat-list-item (click)="selectGroup(g)" [class.active]="selectedGroup()?.id === g.id">
+            <span class="group-name">{{ g.name }}</span>
+            @if (g.isOwner) {
+              <span class="owner-badge">propriétaire</span>
+            }
+          </a>
+        }
+      </mat-nav-list>
+    }
+
+    <div class="sidebar-actions">
+      <div class="action-block">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Créer un groupe</mat-label>
+          <input matInput [(ngModel)]="newGroupName" (keyup.enter)="createGroup()" placeholder="Nom du groupe" />
+        </mat-form-field>
+        <button mat-flat-button color="primary" class="full-width" (click)="createGroup()" [disabled]="creatingGroup">
+          @if (creatingGroup) {
+            <mat-spinner diameter="18"></mat-spinner>
+          } @else {
+            Créer (max. 2)
+          }
+        </button>
+      </div>
+
+      <div class="action-block">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Rejoindre avec un code</mat-label>
+          <input matInput [(ngModel)]="joinCode" (keyup.enter)="joinGroup()" placeholder="Ex: LX36V8" />
+        </mat-form-field>
+        <button mat-stroked-button class="full-width" (click)="joinGroup()" [disabled]="joiningGroup">
+          @if (joiningGroup) {
+            <mat-spinner diameter="18"></mat-spinner>
+          } @else {
+            Rejoindre
+          }
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <section class="chat-area">
+    @if (!selectedGroup()) {
+      <div class="placeholder">
+        <p>Sélectionnez un groupe à gauche, ou créez-en / rejoignez-en un pour commencer à discuter.</p>
+      </div>
+    } @else {
+      <div class="chat-header">
+        <div>
+          <h3>{{ selectedGroup()!.name }}</h3>
+          <p class="chat-subtitle">Créé par {{ selectedGroup()!.createdByDisplayName }}</p>
+        </div>
+        <div class="invite-code-box" (click)="copyInviteCode()" matTooltip="Cliquer pour copier">
+          <span class="code-label">Code d'invitation</span>
+          <span class="code-value">{{ selectedGroup()!.inviteCode }}</span>
+          @if (copiedCode()) {
+            <span class="copied">Copié !</span>
+          }
+        </div>
+      </div>
+
+      <p class="ephemeral-notice">
+        ⚠️ Tous les messages de ce groupe, ainsi que le groupe lui-même, seront supprimés à la fin de
+        votre session (suppression du compte du créateur). Pensez à enregistrer les documents importants
+        dans votre galerie / vos fichiers avant la fin.
+      </p>
+
+      <mat-tab-group class="group-tabs" animationDuration="0ms">
+        <mat-tab label="Discussion">
+          <div class="messages">
+            @if (loadingMessages()) {
+              <div class="loading"><mat-spinner diameter="28"></mat-spinner></div>
+            } @else {
+              @for (m of messages(); track m.id) {
+                <div class="message" [class.mine]="isMine(m)">
+                  <div class="message-bubble">
+                    <div class="message-author">{{ m.senderDisplayName }}</div>
+                    @if (m.content) {
+                      <div class="message-content">{{ m.content }}</div>
+                    }
+                    @if (m.hasAttachment) {
+                      <button mat-stroked-button class="attachment-btn" (click)="downloadAttachment(m)">
+                        <mat-icon>attach_file</mat-icon>
+                        {{ m.attachmentFilename }}
+                      </button>
+                    }
+                    <div class="message-time">{{ m.createdAt | date: 'short' }}</div>
+                  </div>
+                </div>
+              }
+            }
+            <div #messagesEnd></div>
+          </div>
+
+          <div class="composer">
+            <input #fileInput type="file" hidden (change)="onFileSelected($event)" />
+            <button mat-icon-button (click)="triggerFilePicker()" matTooltip="Envoyer un fichier">
+              <mat-icon>attach_file</mat-icon>
+            </button>
+            <mat-form-field appearance="outline" class="message-input">
+              <input matInput [(ngModel)]="newMessage" (keyup.enter)="sendMessage()" placeholder="Écrire un message..." />
+            </mat-form-field>
+            <button mat-flat-button color="primary" (click)="sendMessage()" [disabled]="sending()">
+              <mat-icon>send</mat-icon>
+            </button>
+          </div>
+        </mat-tab>
+
+        <mat-tab label="Tickets">
+          <div class="tickets-panel">
+            <div class="tickets-header">
+              <span>{{ groupTickets().length }} ticket(s) dans ce groupe</span>
+              <a mat-flat-button color="primary" [routerLink]="['/tickets/new']" [queryParams]="{ groupId: selectedGroup()!.id }">
+                <mat-icon>add</mat-icon> Nouveau ticket
+              </a>
+            </div>
+
+            @if (loadingTickets()) {
+              <div class="loading"><mat-spinner diameter="28"></mat-spinner></div>
+            } @else if (groupTickets().length === 0) {
+              <p class="empty">Aucun ticket dans ce groupe pour l'instant.</p>
+            } @else {
+              @for (t of groupTickets(); track t.id) {
+                <div class="group-ticket-row">
+                  <a [routerLink]="['/tickets', t.id]" class="group-ticket-title">{{ t.title }}</a>
+                  <app-status-badge type="priority" [value]="t.priority" />
+                  <mat-form-field appearance="outline" class="status-select">
+                    <mat-select [value]="t.status" (selectionChange)="changeTicketStatus(t, $event.value)">
+                      <mat-option value="OPEN">Ouvert</mat-option>
+                      <mat-option value="IN_PROGRESS">En cours</mat-option>
+                      <mat-option value="RESOLVED">Résolu</mat-option>
+                      <mat-option value="CLOSED">Fermé</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                  <span class="group-ticket-author">{{ t.createdByUsername }}</span>
+                </div>
+              }
+            }
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    }
+  </section>
+</div>

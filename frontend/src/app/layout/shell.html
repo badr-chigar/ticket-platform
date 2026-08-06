@@ -1,0 +1,19 @@
+<mat-toolbar color="primary" class="toolbar">
+  <span class="brand">🎫 Ticket Platform</span>
+  <nav class="nav-links">
+    <a mat-button routerLink="/dashboard" routerLinkActive="active-link">Dashboard</a>
+    <a mat-button routerLink="/tickets" routerLinkActive="active-link">Tickets</a>
+    <a mat-button routerLink="/groups" routerLinkActive="active-link">Groupes</a>
+  </nav>
+  <span class="spacer"></span>
+  @if (authService.currentUser(); as user) {
+    <span class="username">{{ user.username }}<span class="tag">#{{ user.tag }}</span> · {{ user.role }}</span>
+  }
+  <button mat-icon-button (click)="logout()" aria-label="Se déconnecter">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>
+
+<main class="content">
+  <router-outlet></router-outlet>
+</main>

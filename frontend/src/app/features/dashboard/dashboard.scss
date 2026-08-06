@@ -1,0 +1,65 @@
+:host {
+  display: block;
+}
+
+.welcome-card {
+  margin-bottom: 24px;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 32px 0;
+}
+
+.info-card {
+  color: #666;
+}
+
+.expiry-box {
+  margin-top: 16px;
+  padding: 16px;
+  background: #fff3e0;
+  border: 1px solid #ffcc80;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.expiry-label {
+  font-size: 0.85rem;
+  color: #6d4c00;
+  margin-bottom: 4px;
+}
+
+.expiry-countdown {
+  font-size: 1.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #e65100;
+  margin-bottom: 12px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.stat-card {
+  text-align: center;
+
+  &.total .stat-value {
+    color: #1565c0;
+  }
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.stat-label {
+  color: #666;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}

@@ -1,0 +1,78 @@
+@if (loading()) {
+  <div class="loading"><mat-spinner diameter="32"></mat-spinner></div>
+} @else if (ticket(); as t) {
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{ t.title }}</mat-card-title>
+      <mat-card-subtitle>
+        Créé par {{ t.createdByUsername }} le {{ t.createdAt | date: 'medium' }}
+      </mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="badges">
+        <app-status-badge type="status" [value]="t.status" />
+        <app-status-badge type="priority" [value]="t.priority" />
+        @if (t.category) {
+          <span class="category-chip">{{ t.category }}</span>
+        }
+        @if (t.groupName) {
+          <span class="category-chip group-chip">👥 {{ t.groupName }}</span>
+        }
+      </div>
+
+      <p class="description">{{ t.description || 'Aucune description.' }}</p>
+
+      <p class="assigned">Assigné à : {{ t.assignedToUsername || 'Non assigné' }}</p>
+
+      <mat-divider></mat-divider>
+
+      <div class="status-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Changer le statut</mat-label>
+          <mat-select [value]="t.status" (selectionChange)="changeStatus($event.value)">
+            <mat-option value="OPEN">Ouvert</mat-option>
+            <mat-option value="IN_PROGRESS">En cours</mat-option>
+            <mat-option value="RESOLVED">Résolu</mat-option>
+            <mat-option value="CLOSED">Fermé</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <span class="spacer"></span>
+
+        <button mat-button [routerLink]="['/tickets', t.id, 'edit']">
+          <mat-icon>edit</mat-icon> Modifier
+        </button>
+        <button mat-button color="warn" (click)="deleteTicket()">
+          <mat-icon>delete</mat-icon> Supprimer
+        </button>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <h3>Commentaires</h3>
+      <div class="comments">
+        @for (c of comments(); track c.id) {
+          <div class="comment">
+            <strong>{{ c.authorUsername }}</strong>
+            <span class="comment-date">{{ c.createdAt | date: 'short' }}</span>
+            <p>{{ c.content }}</p>
+          </div>
+        } @empty {
+          <p class="no-comments">Aucun commentaire pour l'instant.</p>
+        }
+      </div>
+
+      <div class="new-comment">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Ajouter un commentaire</mat-label>
+          <input matInput [(ngModel)]="newComment" (keyup.enter)="postComment()" />
+        </mat-form-field>
+        <button mat-flat-button color="primary" (click)="postComment()" [disabled]="postingComment()">
+          Envoyer
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+} @else {
+  <p>Ticket introuvable.</p>
+}

@@ -1,0 +1,46 @@
+<div class="auth-page">
+  <mat-card class="auth-card">
+    <mat-card-header>
+      <mat-card-title>Vérification de votre email</mat-card-title>
+      <mat-card-subtitle>
+        Un code à 6 chiffres a été envoyé à <strong>{{ email }}</strong>
+      </mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Code de vérification</mat-label>
+          <input matInput formControlName="code" maxlength="6" inputmode="numeric" autocomplete="one-time-code" />
+        </mat-form-field>
+
+        @if (errorMessage()) {
+          <p class="error">{{ errorMessage() }}</p>
+        }
+        @if (infoMessage()) {
+          <p class="info">{{ infoMessage() }}</p>
+        }
+
+        <button mat-flat-button color="primary" class="full-width" type="submit" [disabled]="form.invalid || loading()">
+          @if (loading()) {
+            <mat-spinner diameter="20"></mat-spinner>
+          } @else {
+            Vérifier
+          }
+        </button>
+
+        <button mat-button type="button" class="full-width" (click)="resend()" [disabled]="resending()">
+          @if (resending()) {
+            <mat-spinner diameter="20"></mat-spinner>
+          } @else {
+            Renvoyer le code
+          }
+        </button>
+      </form>
+    </mat-card-content>
+    <mat-card-footer>
+      <p class="footer-link">
+        <a routerLink="/login">Retour à la connexion</a>
+      </p>
+    </mat-card-footer>
+  </mat-card>
+</div>

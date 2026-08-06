@@ -1,0 +1,38 @@
+.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: var(--app-bg);
+  padding: 16px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 12px;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 0.85rem;
+  margin: 4px 0 12px;
+}
+
+.info {
+  color: #059669;
+  font-size: 0.85rem;
+  margin: 4px 0 12px;
+}
+
+.footer-link {
+  text-align: center;
+  padding: 12px 0 4px;
+  font-size: 0.9rem;
+  color: var(--app-text-muted);
+}
