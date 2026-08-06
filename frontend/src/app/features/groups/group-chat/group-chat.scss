@@ -6,6 +6,23 @@
   min-height: 500px;
 }
 
+@media (max-width: 720px) {
+  .groups-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    height: auto;
+    min-height: 0;
+  }
+
+  .sidebar {
+    max-height: 260px;
+  }
+
+  .chat-area {
+    min-height: 480px;
+  }
+}
+
 .sidebar {
   display: flex;
   flex-direction: column;
@@ -252,6 +269,23 @@ a[mat-list-item] {
   gap: 12px;
   padding: 10px 0;
   border-bottom: 1px solid #f0f0f0;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 720px) {
+  .chat-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .group-ticket-title {
+    flex-basis: 100%;
+  }
+
+  .group-ticket-author {
+    text-align: left;
+    min-width: 0;
+  }
 }
 
 .group-ticket-title {
