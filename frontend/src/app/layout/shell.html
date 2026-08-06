@@ -1,5 +1,8 @@
 <mat-toolbar color="primary" class="toolbar">
-  <span class="brand">🎫 Ticket Platform</span>
+  <span class="brand">
+    <span class="brand-emoji">🎫</span>
+    <span class="brand-text">Ticket Platform</span>
+  </span>
   <nav class="nav-links">
     <a mat-button routerLink="/dashboard" routerLinkActive="active-link">Dashboard</a>
     <a mat-button routerLink="/tickets" routerLinkActive="active-link">Tickets</a>
@@ -9,7 +12,7 @@
   @if (authService.currentUser(); as user) {
     <span class="username">{{ user.username }}<span class="tag">#{{ user.tag }}</span> · {{ user.role }}</span>
   }
-  <button mat-icon-button (click)="logout()" aria-label="Se déconnecter">
+  <button mat-icon-button (click)="logout()" aria-label="Se déconnecter" class="logout-btn">
     <mat-icon>logout</mat-icon>
   </button>
 </mat-toolbar>
