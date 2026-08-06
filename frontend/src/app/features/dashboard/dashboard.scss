@@ -12,10 +12,6 @@
   padding: 32px 0;
 }
 
-.info-card {
-  color: #666;
-}
-
 .expiry-box {
   margin-top: 16px;
   padding: 16px;
@@ -39,27 +35,102 @@
   margin-bottom: 12px;
 }
 
+.stats-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.stat-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+  border-radius: var(--app-radius-lg);
+  box-shadow: 0 8px 24px rgba(79, 70, 229, 0.25);
+}
+
+.stat-hero-value {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.stat-hero-label {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.02em;
+}
+
+.stats-block-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--app-text-muted);
+  margin: 0 0 10px;
+}
+
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 12px;
 }
 
 .stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
+  padding: 18px 8px;
+  border-radius: var(--app-radius-md);
+  border-top: 3px solid var(--app-border);
+  transition: transform 0.15s ease;
 
-  &.total .stat-value {
-    color: #1565c0;
+  &:hover {
+    transform: translateY(-2px);
   }
 }
 
 .stat-value {
-  font-size: 2rem;
+  font-size: 1.9rem;
   font-weight: 700;
+  color: #0f172a;
 }
 
 .stat-label {
-  color: #666;
-  font-size: 0.85rem;
+  color: var(--app-text-muted);
+  font-size: 0.8rem;
   margin-top: 4px;
+}
+
+// Statuts
+.status-open { border-top-color: #3b82f6; }
+.status-in_progress { border-top-color: #f59e0b; }
+.status-resolved { border-top-color: #10b981; }
+.status-closed { border-top-color: #94a3b8; }
+
+// Priorités
+.priority-low { border-top-color: #10b981; }
+.priority-medium { border-top-color: #3b82f6; }
+.priority-high { border-top-color: #f59e0b; }
+.priority-urgent { border-top-color: #ef4444; }
+
+@media (max-width: 640px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-hero-value {
+    font-size: 2.4rem;
+  }
+
+  .stat-value {
+    font-size: 1.6rem;
+  }
 }

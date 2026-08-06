@@ -72,7 +72,6 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**", "/ws/**", "/h2-console/**").permitAll()
-                        .requestMatchers("/api/dashboard/**").hasAnyRole("ADMIN", "AGENT")
                         .requestMatchers("/api/tickets/*/assign").hasAnyRole("ADMIN", "AGENT")
                         .anyRequest().authenticated()
                 )

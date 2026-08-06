@@ -26,7 +26,6 @@ export class Dashboard implements OnInit, OnDestroy {
   stats = signal<DashboardStats | null>(null);
   loading = signal(false);
   deleting = signal(false);
-  canSeeStats = this.authService.hasRole('ADMIN', 'AGENT');
 
   countdown = signal<string | null>(null);
   private countdownInterval: ReturnType<typeof setInterval> | null = null;
@@ -50,9 +49,6 @@ export class Dashboard implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.startCountdown();
 
-    if (!this.canSeeStats) {
-      return;
-    }
     this.loading.set(true);
     this.http.get<DashboardStats>(`${API_BASE_URL}/dashboard/stats`).subscribe({
       next: (stats) => {

@@ -25,41 +25,37 @@
   </mat-card-content>
 </mat-card>
 
-@if (canSeeStats) {
-  @if (loading()) {
-    <div class="loading"><mat-spinner diameter="32"></mat-spinner></div>
-  } @else if (stats(); as s) {
-    <div class="stats-grid">
-      <mat-card class="stat-card total">
-        <mat-card-content>
-          <div class="stat-value">{{ s.total }}</div>
-          <div class="stat-label">Tickets au total</div>
-        </mat-card-content>
-      </mat-card>
+@if (loading()) {
+  <div class="loading"><mat-spinner diameter="32"></mat-spinner></div>
+} @else if (stats(); as s) {
+  <div class="stats-section">
+    <mat-card class="stat-hero">
+      <div class="stat-hero-value">{{ s.total }}</div>
+      <div class="stat-hero-label">Tickets au total</div>
+    </mat-card>
 
-      @for (status of statusOrder; track status) {
-        <mat-card class="stat-card">
-          <mat-card-content>
+    <div class="stats-block">
+      <h3 class="stats-block-title">Par statut</h3>
+      <div class="stats-grid">
+        @for (status of statusOrder; track status) {
+          <mat-card class="stat-card" [class]="'status-' + status.toLowerCase()">
             <div class="stat-value">{{ s.byStatus[status] ?? 0 }}</div>
             <div class="stat-label">{{ statusLabels[status] }}</div>
-          </mat-card-content>
-        </mat-card>
-      }
-
-      @for (priority of priorityOrder; track priority) {
-        <mat-card class="stat-card">
-          <mat-card-content>
-            <div class="stat-value">{{ s.byPriority[priority] ?? 0 }}</div>
-            <div class="stat-label">Priorité {{ priorityLabels[priority] }}</div>
-          </mat-card-content>
-        </mat-card>
-      }
+          </mat-card>
+        }
+      </div>
     </div>
-  }
-} @else {
-  <mat-card class="info-card">
-    <mat-card-content>
-      Les statistiques détaillées sont réservées aux rôles Admin et Agent.
-    </mat-card-content>
-  </mat-card>
+
+    <div class="stats-block">
+      <h3 class="stats-block-title">Par priorité</h3>
+      <div class="stats-grid">
+        @for (priority of priorityOrder; track priority) {
+          <mat-card class="stat-card" [class]="'priority-' + priority.toLowerCase()">
+            <div class="stat-value">{{ s.byPriority[priority] ?? 0 }}</div>
+            <div class="stat-label">{{ priorityLabels[priority] }}</div>
+          </mat-card>
+        }
+      </div>
+    </div>
+  </div>
 }
