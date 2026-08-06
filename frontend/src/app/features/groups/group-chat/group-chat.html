@@ -1,4 +1,4 @@
-<div class="groups-layout">
+<div class="groups-layout" [class.group-selected]="!!selectedGroup()">
   <aside class="sidebar">
     <h3>Mes groupes</h3>
 
@@ -57,6 +57,9 @@
       </div>
     } @else {
       <div class="chat-header">
+        <button mat-icon-button class="back-btn" (click)="backToList()" aria-label="Retour aux groupes">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
         <div>
           <h3>{{ selectedGroup()!.name }}</h3>
           <p class="chat-subtitle">Créé par {{ selectedGroup()!.createdByDisplayName }}</p>

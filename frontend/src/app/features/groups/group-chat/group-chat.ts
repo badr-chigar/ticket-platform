@@ -244,6 +244,15 @@ export class GroupChat implements OnInit, OnDestroy {
     });
   }
 
+  backToList(): void {
+    const current = this.selectedGroup();
+    if (current) {
+      this.webSocketService.unsubscribeFromGroup(current.id);
+    }
+    this.selectedGroup.set(null);
+    this.router.navigate(['/groups']);
+  }
+
   isMine(message: GroupMessage): boolean {
     return message.senderId === this.authService.currentUser()?.userId;
   }

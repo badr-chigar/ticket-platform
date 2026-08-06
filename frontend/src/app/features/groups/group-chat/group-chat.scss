@@ -6,6 +6,10 @@
   min-height: 500px;
 }
 
+.back-btn {
+  display: none;
+}
+
 @media (max-width: 720px) {
   .groups-layout {
     grid-template-columns: 1fr;
@@ -15,11 +19,34 @@
   }
 
   .sidebar {
-    max-height: 260px;
+    max-height: none;
   }
 
   .chat-area {
-    min-height: 480px;
+    min-height: 70vh;
+  }
+
+  // Par defaut (aucun groupe selectionne) : seule la liste est visible
+  .groups-layout:not(.group-selected) .chat-area {
+    display: none;
+  }
+
+  // Groupe selectionne : seule la discussion est visible, plein ecran
+  .groups-layout.group-selected {
+    grid-template-rows: 1fr;
+  }
+
+  .groups-layout.group-selected .sidebar {
+    display: none;
+  }
+
+  .back-btn {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .chat-header {
+    align-items: flex-start;
   }
 }
 
